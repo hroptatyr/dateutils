@@ -10,43 +10,43 @@ arise when dealing with large amounts of financial data.
 
 .SH COMMANDS
 .PP
-\fBdadd\fR(1)
+\fBdateadd\fR(1)
 .RS 4
 Add durations to dates or times
 .RE
 
 .PP
-\fBdconv\fR(1)
+\fBdateconv\fR(1)
 .RS 4
 Convert dates between calendars or time zones
 .RE
 
 .PP
-\fBddiff\fR(1)
+\fBdatediff\fR(1)
 .RS 4
 Compute durations between dates and times
 .RE
 
 .PP
-\fBdgrep\fR(1)
+\fBdategrep\fR(1)
 .RS 4
 Find date or time matches in input stream
 .RE
 
 .PP
-\fBdround\fR(1)
+\fBdateround\fR(1)
 .RS 4
 Round dates or times to designated values
 .RE
 
 .PP
-\fBdseq\fR(1)
+\fBdateseq\fR(1)
 .RS 4
 Generate sequences of dates or times
 .RE
 
 .PP
-\fBdtest\fR(1)
+\fBdatetest\fR(1)
 .RS 4
 Compare dates or times
 .RE
