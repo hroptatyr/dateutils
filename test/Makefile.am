@@ -546,6 +546,12 @@ dt_tests += tseq.16.ctst
 dt_tests += tseq.17.ctst
 dt_tests += tseq.18.ctst
 dt_tests += tseq.19.ctst
+dt_tests += tseq.20.ctst
+dt_tests += tseq.21.ctst
+dt_tests += tseq.22.ctst
+dt_tests += tseq.23.ctst
+dt_tests += tseq.24.ctst
+dt_tests += tseq.25.ctst
 
 dt_tests += tdiff.001.ctst
 dt_tests += tdiff.002.ctst
