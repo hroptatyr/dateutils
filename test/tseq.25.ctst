@@ -1,0 +1,14 @@
+#!/usr/bin/clitosis  ## -*- shell-script -*-
+
+$ dseq --compute-from-last 00:00:00 3h 23:00:00 | head -n 30
+02:00:00
+05:00:00
+08:00:00
+11:00:00
+14:00:00
+17:00:00
+20:00:00
+23:00:00
+$
+
+## tseq.25.ctst ends here
