@@ -315,6 +315,21 @@ __durstack_naught_p(struct dt_dtdur_s dur[], size_t ndur)
 	return true;
 }
 
+static int
+__tcmp(struct dt_dt_s t1, struct dt_dt_s t2)
+{
+/* compare t-onlies, the days they're on have kindly been stored in d.u */
+	const int32_t d1 = (int32_t)t1.d.u;
+	const int32_t d2 = (int32_t)t2.d.u;
+
+	if (d1 != d2) {
+		return d1 < d2 ? -1 : 1;
+	} else if (t1.t.u != t2.t.u) {
+		return t1.t.u < t2.t.u ? -1 : 1;
+	}
+	return 0;
+}
+
 static bool
 __in_range_p(struct dt_dt_s now, const struct dseq_clo_s *clo)
 {
@@ -327,25 +342,9 @@ __in_range_p(struct dt_dt_s now, const struct dseq_clo_s *clo)
 	}
 	/* otherwise perform a simple range check */
 	if (clo->dir > 0) {
-		if (clo->fst.t.u < clo->lst.t.u) {
-			/* dseq A B  with A < B */
-			return now.t.u >= clo->fst.t.u &&
-				now.t.u <= clo->lst.t.u;
-		} else {
-			/* dseq A B  with A > B and wrap-around,
-			 * carries have kindly been stored in d.u */
-			return now.t.u <= clo->lst.t.u || now.d.u == 0U;
-		}
+		return __tcmp(now, clo->fst) >= 0 && __tcmp(now, clo->lst) <= 0;
 	} else if (clo->dir < 0) {
-		if (clo->fst.t.u > clo->lst.t.u) {
-			/* counting down from A to B */
-			return now.t.u <= clo->fst.t.u &&
-				now.t.u >= clo->lst.t.u;
-		} else {
-			/* count down from A to B with wrap around,
-			 * carries have kindly been stored in d.u */
-			return now.t.u >= clo->lst.t.u || now.d.u == 0U;
-		}
+		return __tcmp(now, clo->lst) >= 0 && __tcmp(now, clo->fst) <= 0;
 	}
 	return false;
 }
@@ -695,7 +694,21 @@ increment must not be naught");
 		}
 		rc = 1;
 		goto out;
-	} else if (argi->compute_from_last_flag) {
+	}
+
+	if (dt_sandwich_only_t_p(clo.fst)) {
+		/* FST is on day 0, and so is LST unless we have to go past
+		 * midnight to get there */
+		clo.fst.d.u = 0U;
+		clo.lst.d.u = 0U;
+		if (clo.dir > 0 && clo.fst.t.u >= clo.lst.t.u) {
+			clo.lst.d.u = 1U;
+		} else if (clo.dir < 0 && clo.fst.t.u <= clo.lst.t.u) {
+			clo.lst.d.u = -1U;
+		}
+	}
+
+	if (argi->compute_from_last_flag) {
 		tmp = __fixup_fst(&clo);
 	} else {
 		tmp = __seq_this(clo.fst, &clo);

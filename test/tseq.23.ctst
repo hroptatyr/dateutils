@@ -1,0 +1,10 @@
+#!/usr/bin/clitosis  ## -*- shell-script -*-
+
+$ dseq 22:00:00 7h 21:30:00 | head -n 30
+22:00:00
+05:00:00
+12:00:00
+19:00:00
+$
+
+## tseq.23.ctst ends here
