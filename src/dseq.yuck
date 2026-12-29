@@ -9,7 +9,9 @@ FIRST is a date, or `time' if FIRST is a time.
 The values of FIRST and LAST are always inclusive and no date/times before
 FIRST and no date/times after LAST will be printed.
 
-Negative INCREMENTs must be given, i.e. if FIRST is newer than LAST.
+For dates and date-times, use a negative INCREMENT if FIRST is newer than LAST.
+With time-only inputs, the sign of INCREMENT determines the direction and the
+sequence can wrap past midnight towards LAST.
 
   -h, --help                 Print help and exit
   -V, --version              Print version and exit
