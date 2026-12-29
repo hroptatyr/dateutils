@@ -79,6 +79,16 @@ dateseq
       12:10:00
       12:15:00
 
+  Time-only sequences can also wrap past midnight:
+
+    $ dateseq --compute-from-last 22:00:00 1h 02:30:00
+    =>
+      22:30:00
+      23:30:00
+      00:30:00
+      01:30:00
+      02:30:00
+
   and also date-times:
 
     $ dateseq --compute-from-last 2012-01-02T12:00:00 5m 2012-01-02T12:17:00
